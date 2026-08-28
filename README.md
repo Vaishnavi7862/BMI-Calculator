@@ -62,401 +62,164 @@ export default App;
 ```
 app.css
 ```
-/* =========================================
-   GLOBAL
-========================================= */
-
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-html,
-body,
-#root {
-  width: 100%;
-  min-height: 100%;
-}
-
 body {
-  font-family: "Poppins", "Segoe UI", Arial, sans-serif;
-  background: #6c5ce7;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
 }
 
-
-/* =========================================
-   COMMON ANIMATIONS
-========================================= */
-
-@keyframes gradientMove {
-  0% {
-    background-position: 0% 50%;
-  }
-
-  50% {
-    background-position: 100% 50%;
-  }
-
-  100% {
-    background-position: 0% 50%;
-  }
-}
-
-@keyframes cardAppear {
-  from {
-    opacity: 0;
-    transform: translateY(40px) scale(0.95);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-@keyframes float {
-  0% {
-    transform: translateY(0);
-  }
-
-  50% {
-    transform: translateY(-25px);
-  }
-
-  100% {
-    transform: translateY(0);
-  }
-}
-
-@keyframes pulse {
-  0% {
-    transform: scale(1);
-  }
-
-  50% {
-    transform: scale(1.08);
-  }
-
-  100% {
-    transform: scale(1);
-  }
-}
-
-
-/* =========================================
-   HOME PAGE
-========================================= */
+/* HOME */
 
 .home-page {
   min-height: 100vh;
-
   display: flex;
   justify-content: center;
   align-items: center;
-
   padding: 30px;
-
-  position: relative;
-  overflow: hidden;
-
-  background: linear-gradient(
-    135deg,
-    #6c5ce7,
-    #a55eea,
-    #fd79a8,
-    #0984e3
-  );
-
-  background-size: 400% 400%;
-
-  animation: gradientMove 10s ease infinite;
+  background: linear-gradient(135deg, #667eea, #764ba2, #f093fb);
 }
-
-
-/* Decorative circles */
-
-.home-page::before {
-  content: "";
-
-  position: absolute;
-
-  width: 350px;
-  height: 350px;
-
-  border-radius: 50%;
-
-  background: rgba(255, 255, 255, 0.15);
-
-  top: -120px;
-  left: -100px;
-
-  animation: float 5s ease-in-out infinite;
-}
-
-.home-page::after {
-  content: "";
-
-  position: absolute;
-
-  width: 300px;
-  height: 300px;
-
-  border-radius: 50%;
-
-  background: rgba(255, 255, 255, 0.12);
-
-  bottom: -100px;
-  right: -80px;
-
-  animation: float 6s ease-in-out infinite reverse;
-}
-
-
-/* Home Card */
 
 .home-card {
-  width: 700px;
-
-  padding: 55px;
-
-  background: rgba(255, 255, 255, 0.95);
-
-  backdrop-filter: blur(20px);
-
-  border-radius: 40px;
-
+  width: 100%;
+  max-width: 850px;
+  padding: 50px;
   text-align: center;
-
-  box-shadow:
-    0 30px 70px rgba(0, 0, 0, 0.3);
-
-  position: relative;
-
-  z-index: 2;
-
-  animation: cardAppear 0.8s ease;
+  background: white;
+  border-radius: 30px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
 }
 
-
-/* Home Icon */
-
 .home-icon {
-  width: 100px;
-  height: 100px;
-
+  width: 80px;
+  height: 80px;
   margin: auto;
+  margin-bottom: 20px;
 
   display: flex;
   justify-content: center;
   align-items: center;
 
-  border-radius: 30px;
+  border-radius: 50%;
+  font-size: 40px;
 
-  background: linear-gradient(
-    135deg,
-    #6c5ce7,
-    #e84393
-  );
-
-  font-size: 50px;
-
-  box-shadow:
-    0 15px 35px rgba(108, 92, 231, 0.35);
-
-  animation: pulse 2s infinite;
+  background: linear-gradient(135deg, #667eea, #f093fb);
 }
-
-
-/* Welcome */
 
 .welcome {
-  margin-top: 25px;
-
-  font-size: 13px;
-
+  color: #764ba2;
+  font-size: 14px;
+  font-weight: bold;
   letter-spacing: 4px;
-
-  font-weight: 800;
-
-  color: #999;
+  margin-bottom: 10px;
 }
 
-
-/* Home Heading */
-
 .home-card h1 {
-  font-size: 55px;
-
-  margin: 5px 0 15px;
-
-  font-weight: 900;
-
-  color: #333;
+  font-size: 50px;
+  margin-bottom: 20px;
+  color: #222;
 }
 
 .home-card h1 span {
-  background: linear-gradient(
-    90deg,
-    #6c5ce7,
-    #e84393,
-    #0984e3
-  );
-
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: #764ba2;
 }
-
-
-/* Home Description */
 
 .home-description {
-  max-width: 500px;
-
-  margin: auto;
-
-  color: #777;
-
-  font-size: 15px;
-
-  line-height: 1.7;
+  color: #666;
+  font-size: 17px;
+  line-height: 1.6;
+  margin-bottom: 30px;
 }
 
-
-/* Start Button */
+/* BUTTON */
 
 .start-btn {
-  margin-top: 30px;
-
-  padding: 18px 40px;
-
+  padding: 15px 30px;
   border: none;
+  border-radius: 30px;
 
-  border-radius: 50px;
-
-  background: linear-gradient(
-    90deg,
-    #6c5ce7,
-    #e84393
-  );
-
+  background: linear-gradient(90deg, #667eea, #764ba2);
   color: white;
 
   font-size: 16px;
-
-  font-weight: 800;
+  font-weight: bold;
 
   cursor: pointer;
-
-  box-shadow:
-    0 12px 30px rgba(108, 92, 231, 0.35);
-
-  transition: all 0.3s ease;
+  transition: 0.3s;
 }
 
 .start-btn:hover {
-  transform: translateY(-5px);
-
-  box-shadow:
-    0 18px 35px rgba(108, 92, 231, 0.45);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(118, 75, 162, 0.4);
 }
 
-
-/* Home Features */
+/* FEATURES */
 
 .features {
   display: flex;
-
-  justify-content: space-between;
-
   gap: 20px;
-
-  margin-top: 45px;
+  margin-top: 40px;
 }
 
 .feature {
   flex: 1;
-
-  padding: 20px 10px;
-
+  padding: 25px 15px;
+  background: #f7f5ff;
   border-radius: 20px;
-
-  background: #f8f7ff;
-
   transition: 0.3s;
 }
 
 .feature:hover {
-  transform: translateY(-8px);
-
-  box-shadow:
-    0 12px 25px rgba(0, 0, 0, 0.08);
+  transform: translateY(-5px);
 }
-
-
-/* Feature Icons */
 
 .feature-icon {
   width: 55px;
   height: 55px;
 
   margin: auto;
+  margin-bottom: 12px;
 
   display: flex;
   justify-content: center;
   align-items: center;
 
-  border-radius: 17px;
-
+  border-radius: 15px;
   font-size: 25px;
 }
 
 .purple {
-  background: #e8e4ff;
+  background: #e8e3ff;
 }
 
 .pink {
-  background: #ffe3ef;
+  background: #ffe3f0;
 }
 
 .blue {
   background: #dff3ff;
 }
 
-
-/* Feature Text */
-
 .feature h3 {
-  margin-top: 10px;
-
-  font-size: 15px;
-
-  color: #333;
+  margin-bottom: 5px;
 }
 
 .feature p {
-  margin-top: 5px;
-
-  font-size: 11px;
-
-  color: #999;
+  color: #777;
+  font-size: 13px;
 }
-
-
-/* Home Footer */
 
 .footer-text {
   margin-top: 30px;
-
-  color: #888;
-
-  font-size: 12px;
+  color: #777;
 }
 
 
-/* =========================================
-   BMI CALCULATOR PAGE
-========================================= */
+/* BMI PAGE */
 
 .page {
   min-height: 100vh;
@@ -467,337 +230,152 @@ body {
 
   padding: 30px;
 
-  position: relative;
-  overflow: hidden;
-
-  background: linear-gradient(
-    135deg,
-    #6c5ce7,
-    #a55eea,
-    #fd79a8,
-    #0984e3
-  );
-
-  background-size: 400% 400%;
-
-  animation: gradientMove 10s ease infinite;
+  background: linear-gradient(135deg, #667eea, #764ba2, #f093fb);
 }
-
-
-/* Decorative Circles */
-
-.page::before {
-  content: "";
-
-  position: absolute;
-
-  width: 350px;
-  height: 350px;
-
-  border-radius: 50%;
-
-  background: rgba(255, 255, 255, 0.14);
-
-  top: -120px;
-  left: -100px;
-
-  animation: float 5s ease-in-out infinite;
-}
-
-.page::after {
-  content: "";
-
-  position: absolute;
-
-  width: 280px;
-  height: 280px;
-
-  border-radius: 50%;
-
-  background: rgba(255, 255, 255, 0.12);
-
-  bottom: -100px;
-  right: -70px;
-
-  animation: float 6s ease-in-out infinite reverse;
-}
-
-
-/* BMI Card */
 
 .bmi-card {
-  width: 460px;
+  width: 100%;
+  max-width: 520px;
 
   padding: 45px;
 
-  background: rgba(255, 255, 255, 0.95);
+  background: white;
+  border-radius: 30px;
 
-  backdrop-filter: blur(20px);
-
-  border-radius: 35px;
-
-  text-align: center;
-
-  box-shadow:
-    0 30px 70px rgba(0, 0, 0, 0.3);
-
-  position: relative;
-
-  z-index: 2;
-
-  animation: cardAppear 0.8s ease;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
 }
 
-
-/* BMI Icon */
-
 .icon {
-  width: 85px;
-  height: 85px;
-
-  margin: 0 auto 20px;
+  width: 65px;
+  height: 65px;
 
   display: flex;
   justify-content: center;
   align-items: center;
 
-  border-radius: 25px;
+  margin-bottom: 20px;
 
-  background: linear-gradient(
-    135deg,
-    #6c5ce7,
-    #fd79a8
-  );
+  border-radius: 18px;
 
-  color: white;
+  background: linear-gradient(135deg, #667eea, #f093fb);
 
-  font-size: 40px;
-
-  box-shadow:
-    0 10px 25px rgba(108, 92, 231, 0.4);
-
-  animation: pulse 2s infinite;
+  font-size: 30px;
 }
-
-
-/* BMI Heading */
 
 .bmi-card h1 {
   font-size: 34px;
-
-  font-weight: 900;
-
-  background: linear-gradient(
-    90deg,
-    #6c5ce7,
-    #e84393,
-    #0984e3
-  );
-
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-
-  margin-bottom: 10px;
+  margin-bottom: 8px;
+  color: #764ba2;
 }
-
-
-/* Subtitle */
 
 .subtitle {
   color: #777;
-
-  font-size: 14px;
-
-  line-height: 1.6;
-
   margin-bottom: 30px;
 }
 
 
-/* Input Group */
+/* INPUT */
 
 .input-group {
-  text-align: left;
-
-  margin-bottom: 22px;
+  margin-bottom: 20px;
 }
 
 .input-group label {
   display: block;
+  margin-bottom: 8px;
 
-  margin-bottom: 9px;
-
-  font-size: 14px;
-
-  font-weight: 700;
-
-  color: #444;
+  font-weight: bold;
+  color: #333;
 }
-
-
-/* Input Box */
 
 .input-box {
   display: flex;
-
   align-items: center;
 
-  background: #f8f7ff;
+  border: 2px solid #eee;
+  border-radius: 15px;
 
-  border: 2px solid transparent;
+  padding: 0 15px;
 
-  border-radius: 18px;
-
-  transition: all 0.3s ease;
-}
-
-.input-box:hover {
-  transform: translateY(-2px);
+  background: #fafaff;
 }
 
 .input-box:focus-within {
-  border-color: #6c5ce7;
-
-  background: white;
-
-  box-shadow:
-    0 0 0 5px rgba(108, 92, 231, 0.12);
+  border-color: #764ba2;
 }
-
-
-/* Input */
 
 .input-box input {
   width: 100%;
-
-  padding: 17px;
+  padding: 15px 5px;
 
   border: none;
-
   outline: none;
 
   background: transparent;
 
   font-size: 16px;
-
-  color: #333;
 }
-
-.input-box input::placeholder {
-  color: #aaa;
-}
-
-
-/* Units */
 
 .input-box span {
-  padding-right: 18px;
-
-  font-size: 14px;
-
-  font-weight: 800;
-
-  color: #6c5ce7;
+  color: #764ba2;
+  font-weight: bold;
 }
 
 
-/* Remove Number Arrows */
-
-input::-webkit-inner-spin-button,
-input::-webkit-outer-spin-button {
-  -webkit-appearance: none;
-}
-
-
-/* Error */
+/* ERROR */
 
 .error {
-  color: #e74c3c;
-
-  background: #ffecec;
-
-  padding: 10px;
+  padding: 12px;
+  margin-bottom: 15px;
 
   border-radius: 10px;
 
-  font-size: 13px;
+  background: #ffe5e5;
+  color: #d63031;
 
-  margin-bottom: 15px;
+  font-size: 13px;
 }
 
 
-/* Calculate Button */
+/* CALCULATE BUTTON */
 
 .calculate-btn {
   width: 100%;
-
-  padding: 18px;
+  padding: 16px;
 
   border: none;
+  border-radius: 15px;
 
-  border-radius: 18px;
-
-  background: linear-gradient(
-    90deg,
-    #6c5ce7,
-    #e84393,
-    #0984e3
-  );
-
-  background-size: 200%;
+  background: linear-gradient(90deg, #667eea, #764ba2);
 
   color: white;
 
   font-size: 16px;
-
-  font-weight: 800;
+  font-weight: bold;
 
   cursor: pointer;
 
-  transition: all 0.4s ease;
-
-  box-shadow:
-    0 10px 25px rgba(108, 92, 231, 0.35);
+  transition: 0.3s;
 }
 
 .calculate-btn:hover {
-  transform: translateY(-4px);
-
-  background-position: right;
-
-  box-shadow:
-    0 15px 35px rgba(108, 92, 231, 0.45);
-}
-
-.calculate-btn:active {
-  transform: scale(0.97);
+  transform: translateY(-3px);
 }
 
 
-/* Information Box */
+/* INFO */
 
 .info {
   display: flex;
-
   align-items: center;
-
   gap: 12px;
 
   margin-top: 25px;
-
   padding: 15px;
 
-  border-radius: 18px;
+  border-radius: 15px;
 
-  background: linear-gradient(
-    135deg,
-    #f0edff,
-    #fff0f7
-  );
-
-  border: 1px solid #eee;
-
-  text-align: left;
+  background: #f5f1ff;
 }
 
 .info span {
@@ -805,17 +383,12 @@ input::-webkit-outer-spin-button {
 }
 
 .info p {
-  font-size: 12px;
-
   color: #777;
-
-  line-height: 1.5;
+  font-size: 12px;
 }
 
 
-/* =========================================
-   RESULT PAGE
-========================================= */
+/* RESULT PAGE */
 
 .result-page {
   min-height: 100vh;
@@ -826,91 +399,29 @@ input::-webkit-outer-spin-button {
 
   padding: 30px;
 
-  position: relative;
-  overflow: hidden;
-
-  background: linear-gradient(
-    135deg,
-    #0984e3,
-    #6c5ce7,
-    #e84393,
-    #fd79a8
-  );
-
-  background-size: 400% 400%;
-
-  animation: gradientMove 10s ease infinite;
+  background: linear-gradient(135deg, #667eea, #764ba2, #f093fb);
 }
-
-
-/* Result Decorative Circles */
-
-.result-page::before {
-  content: "";
-
-  position: absolute;
-
-  width: 350px;
-  height: 350px;
-
-  border-radius: 50%;
-
-  background: rgba(255, 255, 255, 0.14);
-
-  top: -120px;
-  right: -80px;
-}
-
-.result-page::after {
-  content: "";
-
-  position: absolute;
-
-  width: 280px;
-  height: 280px;
-
-  border-radius: 50%;
-
-  background: rgba(255, 255, 255, 0.12);
-
-  bottom: -100px;
-  left: -70px;
-}
-
-
-/* Result Card */
 
 .result-card {
-  width: 540px;
+  width: 100%;
+  max-width: 600px;
 
   padding: 45px;
 
-  background: rgba(255, 255, 255, 0.95);
-
-  backdrop-filter: blur(20px);
-
-  border-radius: 35px;
-
   text-align: center;
 
-  box-shadow:
-    0 30px 70px rgba(0, 0, 0, 0.3);
+  background: white;
+  border-radius: 30px;
 
-  position: relative;
-
-  z-index: 2;
-
-  animation: cardAppear 0.8s ease;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
 }
 
-
-/* Result Icon */
-
 .result-icon {
-  width: 90px;
-  height: 90px;
+  width: 80px;
+  height: 80px;
 
   margin: auto;
+  margin-bottom: 15px;
 
   display: flex;
   justify-content: center;
@@ -918,107 +429,54 @@ input::-webkit-outer-spin-button {
 
   border-radius: 50%;
 
-  background: linear-gradient(
-    135deg,
-    #ffeaa7,
-    #fab1a0,
-    #fd79a8
-  );
+  background: linear-gradient(135deg, #667eea, #f093fb);
 
-  font-size: 45px;
-
-  box-shadow:
-    0 10px 30px rgba(253, 121, 168, 0.35);
-
-  animation: pulse 2s infinite;
+  font-size: 40px;
 }
-
-
-/* Result Small Title */
 
 .result-small-title {
-  margin-top: 20px;
-
-  font-size: 13px;
-
+  color: #764ba2;
+  font-weight: bold;
   letter-spacing: 3px;
-
-  font-weight: 800;
-
-  color: #999;
 }
-
-
-/* BMI Number */
 
 .bmi-number {
-  font-size: 85px;
+  margin: 10px 0;
 
-  font-weight: 900;
+  font-size: 70px;
+  font-weight: bold;
 
-  margin: 5px 0;
-
-  background: linear-gradient(
-    90deg,
-    #6c5ce7,
-    #e84393,
-    #0984e3
-  );
-
-  -webkit-background-clip: text;
-
-  -webkit-text-fill-color: transparent;
+  color: #764ba2;
 }
-
-
-/* Category */
 
 .category {
   display: inline-block;
 
-  padding: 12px 30px;
+  padding: 10px 25px;
 
-  border-radius: 50px;
+  border-radius: 30px;
 
-  background: linear-gradient(
-    135deg,
-    #6c5ce7,
-    #e84393
-  );
+  background: #eee7ff;
+  color: #764ba2;
 
-  color: white;
-
-  font-size: 18px;
-
-  font-weight: 800;
-
-  box-shadow:
-    0 8px 20px rgba(108, 92, 231, 0.25);
+  font-weight: bold;
+  font-size: 17px;
 }
-
-
-/* Message */
 
 .message {
-  max-width: 390px;
-
   margin: 20px auto;
 
-  color: #777;
+  max-width: 450px;
 
-  font-size: 14px;
-
-  line-height: 1.7;
+  color: #666;
+  line-height: 1.6;
 }
 
 
-/* =========================================
-   RESULT DETAILS
-========================================= */
+/* RESULT DETAILS */
 
 .details {
   display: flex;
-
   gap: 15px;
 
   margin: 25px 0;
@@ -1028,242 +486,156 @@ input::-webkit-outer-spin-button {
   flex: 1;
 
   display: flex;
-
   align-items: center;
-
   gap: 12px;
 
   padding: 18px;
 
-  border-radius: 20px;
-
-  background: linear-gradient(
-    135deg,
-    #f3f1ff,
-    #fff1f7
-  );
-
-  border: 1px solid #eee;
-
   text-align: left;
 
-  transition: 0.3s;
+  border-radius: 18px;
+
+  background: #f8f7ff;
 }
 
-.detail-box:hover {
-  transform: translateY(-5px);
-
-  box-shadow:
-    0 10px 25px rgba(0, 0, 0, 0.08);
-}
-
-.detail-box span {
-  font-size: 28px;
+.detail-box > span {
+  font-size: 27px;
 }
 
 .detail-box small {
   display: block;
-
-  color: #999;
-
-  margin-bottom: 5px;
+  color: #888;
+  margin-bottom: 3px;
 }
 
 .detail-box strong {
   color: #333;
-
-  font-size: 16px;
 }
 
 
-/* =========================================
-   BMI SCALE
-========================================= */
+/* BMI SCALE */
 
 .bmi-scale {
-  margin: 30px 0;
+  margin: 25px 0;
 }
 
 .scale-labels {
   display: flex;
-
   justify-content: space-between;
 
+  margin-bottom: 8px;
+
   font-size: 10px;
-
-  font-weight: 700;
-
   color: #777;
-
-  margin-bottom: 10px;
 }
 
 .scale {
   display: flex;
 
-  height: 15px;
-
-  border-radius: 50px;
+  height: 13px;
 
   overflow: hidden;
 
-  box-shadow:
-    0 3px 10px rgba(0, 0, 0, 0.15);
+  border-radius: 20px;
 }
 
 .scale-under {
   flex: 1;
-
-  background: #74b9ff;
+  background: #5dade2;
 }
 
 .scale-normal {
   flex: 1.5;
-
-  background: #00b894;
+  background: #58d68d;
 }
 
 .scale-over {
   flex: 1;
-
-  background: #fdcb6e;
+  background: #f5b041;
 }
 
 .scale-obese {
   flex: 1;
-
-  background: #ff7675;
+  background: #ec7063;
 }
 
 
-/* =========================================
-   RESULT BUTTONS
-========================================= */
-
-.again-btn,
-.home-btn {
-  width: 100%;
-
-  padding: 17px;
-
-  border-radius: 18px;
-
-  font-size: 15px;
-
-  font-weight: 800;
-
-  cursor: pointer;
-
-  transition: 0.3s;
-}
-
-
-/* Calculate Again */
+/* RESULT BUTTON */
 
 .again-btn {
+  width: 100%;
+
+  padding: 15px;
+
   border: none;
+  border-radius: 15px;
+
+  background: linear-gradient(90deg, #667eea, #764ba2);
 
   color: white;
 
-  background: linear-gradient(
-    90deg,
-    #6c5ce7,
-    #e84393
-  );
+  font-size: 15px;
+  font-weight: bold;
 
-  box-shadow:
-    0 10px 25px rgba(108, 92, 231, 0.3);
-
-  margin-bottom: 12px;
+  cursor: pointer;
 }
-
-.again-btn:hover {
-  transform: translateY(-4px);
-
-  box-shadow:
-    0 15px 30px rgba(108, 92, 231, 0.4);
-}
-
-
-/* Home Button */
 
 .home-btn {
-  border: 2px solid #eee;
+  width: 100%;
+
+  margin-top: 12px;
+  padding: 14px;
+
+  border: 2px solid #764ba2;
+  border-radius: 15px;
 
   background: white;
 
-  color: #666;
+  color: #764ba2;
+
+  font-size: 15px;
+  font-weight: bold;
+
+  cursor: pointer;
 }
 
 .home-btn:hover {
-  background: #f7f5ff;
-
-  border-color: #a29bfe;
-
-  color: #6c5ce7;
+  background: #764ba2;
+  color: white;
 }
 
 
-/* =========================================
-   MOBILE RESPONSIVE
-========================================= */
+/* RESPONSIVE */
 
 @media (max-width: 700px) {
 
   .home-card {
-    width: 100%;
-
     padding: 35px 20px;
   }
 
   .home-card h1 {
-    font-size: 40px;
+    font-size: 38px;
   }
 
   .features {
     flex-direction: column;
   }
 
-  .feature {
-    padding: 15px;
-  }
-}
-
-
-@media (max-width: 600px) {
-
-  .page,
-  .result-page {
-    padding: 15px;
-  }
-
   .bmi-card,
   .result-card {
-    width: 100%;
-
     padding: 30px 20px;
-
-    border-radius: 25px;
-  }
-
-  .bmi-card h1 {
-    font-size: 28px;
-  }
-
-  .bmi-number {
-    font-size: 65px;
   }
 
   .details {
     flex-direction: column;
   }
 
-  .scale-labels {
-    font-size: 8px;
+  .bmi-number {
+    font-size: 55px;
   }
 }
 ```
-BMI.js
+bmi.js
 ```
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
